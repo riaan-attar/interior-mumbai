@@ -80,10 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FORME Studio" },
+      { title: "Sangvi Contractors" },
       { name: "description", content: "Considered interiors for meaningful living." },
-      { name: "author", content: "FORME Studio" },
-      { property: "og:title", content: "FORME Studio" },
+      { name: "author", content: "Sangvi Contractors" },
+      { property: "og:title", content: "Sangvi Contractors" },
       { property: "og:description", content: "Considered interiors for meaningful living." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

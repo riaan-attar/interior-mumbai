@@ -3,12 +3,14 @@ import {useEffect,useState} from 'react';
 import {ArrowUp,ArrowUpRight,Menu,X} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {projects,process,services} from '@/lib/portfolio';
+import logoMark from '@/assets/brand/logo-mark-trimmed.png';
 const navigation=[['Work','/work'],['Studio','/studio'],['Services','/services'],['Contact','/contact']] as const;
+function Wordmark({className=''}:{className?:string}){return <Link to="/" className={`wordmark ${className}`} aria-label="Sangvi Contractors home"><img src={logoMark} alt="" aria-hidden="true" width={57} height={80} className="wordmark-mark"/><span className="wordmark-text">SANGVI<span>CONTRACTORS</span></span></Link>;}
 export function Header(){
  const [open,setOpen]=useState(false);const {pathname}=useLocation();
  useEffect(()=>{setOpen(false);},[pathname]);
  useEffect(()=>{if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const items=document.querySelectorAll<HTMLElement>('.mobile-menu a, .mobile-menu button');const first=items[0];const last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}};document.addEventListener('keydown',key);return()=>{document.body.style.overflow=previous;document.removeEventListener('keydown',key);};},[open]);
- return <><header className={`site-header ${pathname==='/'?'':'solid'}`}><Link to="/" className="wordmark" aria-label="FORME Studio home">FORME<span>STUDIO</span></Link><nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([label,to])=><Link key={to} to={to} className="nav-item" activeProps={{'aria-current':'page'}}>{label}</Link>)}<Button asChild variant="editorial"><Link to="/contact">Let’s talk <ArrowUpRight/></Link></Button></nav><Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" onClick={()=>setOpen(true)}><Menu/></Button></header>{open&&<div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu"><div className="flex items-center justify-between"><Link to="/" className="wordmark">FORME<span>STUDIO</span></Link><Button autoFocus variant="ghost" size="icon" aria-label="Close menu" onClick={()=>setOpen(false)}><X/></Button></div><nav>{navigation.map(([label,to])=><Link to={to} key={to}>{label} <ArrowUpRight className="inline size-6"/></Link>)}</nav><p className="text-xs">Considered spaces. Meaningful living.</p></div>}</>;
+ return <><header className={`site-header ${pathname==='/'?'':'solid'}`}><Wordmark/><nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([label,to])=><Link key={to} to={to} className="nav-item" activeProps={{'aria-current':'page'}}>{label}</Link>)}<Button asChild variant="editorial"><Link to="/contact">Let’s talk <ArrowUpRight/></Link></Button></nav><Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" onClick={()=>setOpen(true)}><Menu/></Button></header>{open&&<div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu"><div className="flex items-center justify-between"><Wordmark/><Button autoFocus variant="ghost" size="icon" aria-label="Close menu" onClick={()=>setOpen(false)}><X/></Button></div><nav>{navigation.map(([label,to])=><Link to={to} key={to}>{label} <ArrowUpRight className="inline size-6"/></Link>)}</nav><p className="text-xs">Considered spaces. Meaningful living.</p></div>}</>;
 }
 export function ScrollToTop(){
  const [visible,setVisible]=useState(false);
@@ -20,7 +22,29 @@ export function ScrollToTop(){
  },[]);
  return <a href="#top" className={`scroll-top ${visible?'is-visible':''}`} aria-label="Scroll to top" tabIndex={visible?0:-1}><ArrowUp size={20}/></a>;
 }
-export function Footer(){return <footer className="footer"><Link to="/" className="wordmark text-foreground">FORME<span>STUDIO</span></Link><p>© 2026 FORME Studio</p><div className="footer-links"><Link to="/work">Work</Link><Link to="/studio">Studio</Link><Link to="/contact">Contact</Link></div></footer>;}
+export function Footer(){return <footer className="footer">
+ <div className="footer-top">
+  <div className="footer-brand">
+   <Wordmark className="text-deep-foreground"/>
+   <p className="footer-tagline">Considered spaces. Meaningful living.</p>
+  </div>
+  <nav className="footer-groups" aria-label="Footer">
+   <div className="footer-group">
+    <h2 className="footer-heading">Explore</h2>
+    <ul>{navigation.map(([label,to])=><li key={to}><Link to={to}>{label}</Link></li>)}</ul>
+   </div>
+   <div className="footer-group">
+    <h2 className="footer-heading">Start a project</h2>
+    <p className="footer-group-copy">Tell us what you’re imagining — a new home, a place to gather, or a fresh perspective.</p>
+    <Link to="/contact" className="text-link footer-cta">Begin an enquiry <ArrowUpRight size={16}/></Link>
+   </div>
+  </nav>
+ </div>
+ <div className="footer-bottom">
+  <p>© 2026 Sangvi Contractors. All rights reserved.</p>
+  <p className="footer-fine">Interior design · Architecture · Curation</p>
+ </div>
+</footer>;}
 export function EnquiryBand(){return <section className="enquiry-band"><div data-reveal><p className="eyebrow">The next chapter</p><h2>Let’s make room<br/>for <em>something beautiful.</em></h2></div><Link to="/contact" className="enquiry-circle" aria-label="Start a project enquiry"><ArrowUpRight size={32}/></Link></section>;}
 export function ProjectCard({project,index}:{project:typeof projects[number];index:number}){return <Link to="/work/$slug" params={{slug:project.slug}} className="project-item" data-reveal><div className="project-image"><img src={project.image} alt={project.alt} width={1536} height={1024} loading="lazy"/></div><div className="project-meta"><div><h3>{project.title}</h3><p>{project.category} · Concept project</p></div><span className="project-arrow"><ArrowUpRight size={17}/></span></div><span className="sr-only">View project {index+1}</span></Link>;}
 export function ServiceList(){return <div className="service-cards">{services.map(([title,description],i)=><article className="service-card" key={title} data-reveal><span className="service-card-number" aria-hidden="true">0{i+1}</span><h3>{title}</h3><p className="body-copy">{description}</p></article>)}</div>;}

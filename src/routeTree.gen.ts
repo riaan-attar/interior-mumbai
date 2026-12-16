@@ -16,7 +16,9 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as WorkCenturionWagleEstateRouteImport } from './routes/work.centurion-wagle-estate'
 import { Route as WorkCrystalHearingSolutionThaneRouteImport } from './routes/work.crystal-hearing-solution-thane'
+import { Route as WorkRaunakResidencyVartaknagarRouteImport } from './routes/work.raunak-residency-vartaknagar'
 import { Route as WorkSanghviNestaBramhandRouteImport } from './routes/work.sanghvi-nesta-bramhand'
 
 const IndexRoute = IndexRouteImport.update({
@@ -54,10 +56,22 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => WorkRoute,
 } as any)
+const WorkCenturionWagleEstateRoute =
+  WorkCenturionWagleEstateRouteImport.update({
+    id: '/centurion-wagle-estate',
+    path: '/centurion-wagle-estate',
+    getParentRoute: () => WorkRoute,
+  } as any)
 const WorkCrystalHearingSolutionThaneRoute =
   WorkCrystalHearingSolutionThaneRouteImport.update({
     id: '/crystal-hearing-solution-thane',
     path: '/crystal-hearing-solution-thane',
+    getParentRoute: () => WorkRoute,
+  } as any)
+const WorkRaunakResidencyVartaknagarRoute =
+  WorkRaunakResidencyVartaknagarRouteImport.update({
+    id: '/raunak-residency-vartaknagar',
+    path: '/raunak-residency-vartaknagar',
     getParentRoute: () => WorkRoute,
   } as any)
 const WorkSanghviNestaBramhandRoute =
@@ -74,7 +88,9 @@ export interface FileRoutesByFullPath {
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
+  '/work/centurion-wagle-estate': typeof WorkCenturionWagleEstateRoute
   '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/raunak-residency-vartaknagar': typeof WorkRaunakResidencyVartaknagarRoute
   '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -84,7 +100,9 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/centurion-wagle-estate': typeof WorkCenturionWagleEstateRoute
   '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/raunak-residency-vartaknagar': typeof WorkRaunakResidencyVartaknagarRoute
   '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work': typeof WorkIndexRoute
 }
@@ -96,7 +114,9 @@ export interface FileRoutesById {
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
+  '/work/centurion-wagle-estate': typeof WorkCenturionWagleEstateRoute
   '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/raunak-residency-vartaknagar': typeof WorkRaunakResidencyVartaknagarRoute
   '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -109,7 +129,9 @@ export interface FileRouteTypes {
     | '/studio'
     | '/work'
     | '/work/$slug'
+    | '/work/centurion-wagle-estate'
     | '/work/crystal-hearing-solution-thane'
+    | '/work/raunak-residency-vartaknagar'
     | '/work/sanghvi-nesta-bramhand'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
@@ -119,7 +141,9 @@ export interface FileRouteTypes {
     | '/services'
     | '/studio'
     | '/work/$slug'
+    | '/work/centurion-wagle-estate'
     | '/work/crystal-hearing-solution-thane'
+    | '/work/raunak-residency-vartaknagar'
     | '/work/sanghvi-nesta-bramhand'
     | '/work'
   id:
@@ -130,7 +154,9 @@ export interface FileRouteTypes {
     | '/studio'
     | '/work'
     | '/work/$slug'
+    | '/work/centurion-wagle-estate'
     | '/work/crystal-hearing-solution-thane'
+    | '/work/raunak-residency-vartaknagar'
     | '/work/sanghvi-nesta-bramhand'
     | '/work/'
   fileRoutesById: FileRoutesById
@@ -194,11 +220,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof WorkRoute
     }
+    '/work/centurion-wagle-estate': {
+      id: '/work/centurion-wagle-estate'
+      path: '/centurion-wagle-estate'
+      fullPath: '/work/centurion-wagle-estate'
+      preLoaderRoute: typeof WorkCenturionWagleEstateRouteImport
+      parentRoute: typeof WorkRoute
+    }
     '/work/crystal-hearing-solution-thane': {
       id: '/work/crystal-hearing-solution-thane'
       path: '/crystal-hearing-solution-thane'
       fullPath: '/work/crystal-hearing-solution-thane'
       preLoaderRoute: typeof WorkCrystalHearingSolutionThaneRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/raunak-residency-vartaknagar': {
+      id: '/work/raunak-residency-vartaknagar'
+      path: '/raunak-residency-vartaknagar'
+      fullPath: '/work/raunak-residency-vartaknagar'
+      preLoaderRoute: typeof WorkRaunakResidencyVartaknagarRouteImport
       parentRoute: typeof WorkRoute
     }
     '/work/sanghvi-nesta-bramhand': {
@@ -213,14 +253,18 @@ declare module '@tanstack/react-router' {
 
 interface WorkRouteChildren {
   WorkSlugRoute: typeof WorkSlugRoute
+  WorkCenturionWagleEstateRoute: typeof WorkCenturionWagleEstateRoute
   WorkCrystalHearingSolutionThaneRoute: typeof WorkCrystalHearingSolutionThaneRoute
+  WorkRaunakResidencyVartaknagarRoute: typeof WorkRaunakResidencyVartaknagarRoute
   WorkSanghviNestaBramhandRoute: typeof WorkSanghviNestaBramhandRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
 const WorkRouteChildren: WorkRouteChildren = {
   WorkSlugRoute: WorkSlugRoute,
+  WorkCenturionWagleEstateRoute: WorkCenturionWagleEstateRoute,
   WorkCrystalHearingSolutionThaneRoute: WorkCrystalHearingSolutionThaneRoute,
+  WorkRaunakResidencyVartaknagarRoute: WorkRaunakResidencyVartaknagarRoute,
   WorkSanghviNestaBramhandRoute: WorkSanghviNestaBramhandRoute,
   WorkIndexRoute: WorkIndexRoute,
 }

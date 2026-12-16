@@ -9,7 +9,7 @@ export function SceneSequence({mode='work'}:{mode?:'work'|'services'}) {
    {projects.map((project,i)=><article className="story-panel" data-panel key={project.slug}>
     <img className="story-image" src={project.image} alt={project.alt} width={1536} height={1024} loading="lazy"/>
     <div className="story-shade"/>
-    <div className="scene-label"><span>FORME / {mode==='work'?'Selected spaces':'Our expertise'}</span><span>0{i+1} — 03</span></div>
+    <div className="scene-label"><span>SANGVI / {mode==='work'?'Selected spaces':'Our expertise'}</span><span>0{i+1} — 03</span></div>
     <div className="story-copy">
      <p className="eyebrow">{project.category} · Design concept</p>
      <h2>{mode==='work'?project.title:services[i]?.[0]}</h2>
