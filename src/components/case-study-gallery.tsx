@@ -28,7 +28,7 @@ export function CaseStudyGallery({cs}:{cs:(typeof caseStudies)[number]}){
     </div>
    :null)}
   </div>
-  <p className="text-xs text-muted-foreground mt-10" style={{padding:'0 8%'}}>Site photography from the completed space. Columns scroll continuously — hover to pause.</p>
+  <p className="text-xl text-muted-foreground mt-10" style={{padding:'0 8%'}}>Site photography from the completed space. Columns scroll continuously — hover to pause.</p>
   <EnquiryBand/>
  </main>;
 }
