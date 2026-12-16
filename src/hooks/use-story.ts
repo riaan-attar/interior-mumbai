@@ -62,7 +62,7 @@ export function useStory() {
  gsap.utils.toArray<HTMLElement>('[data-scene]').forEach(el=>{
  const image=el.querySelector('img');
  if(image) gsap.fromTo(image,{yPercent:-5,scale:1.08},{yPercent:5,scale:1,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:1}});
- gsap.to(el.querySelector('.manifesto-copy'),{y:-35,ease:'none',scrollTrigger:{trigger:el,start:'top top',end:'+=240',pin:true,scrub:1}});
+ gsap.fromTo(el.querySelector('.manifesto-copy'),{y:35},{y:-35,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:1}});
  });
  });
  return()=>{sequences.forEach(sequence=>sequence.classList.remove('is-enhanced'));stacks.forEach(stack=>stack.classList.remove('is-stacking'));};
