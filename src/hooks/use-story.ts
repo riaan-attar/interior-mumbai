@@ -30,7 +30,7 @@ export function useStory() {
   const panels=Array.from(sequence.querySelectorAll<HTMLElement>('[data-panel]'));
   sequence.classList.add('is-enhanced');
   panels.forEach((panel,i)=>{if(i>0)gsap.set(panel,{autoAlpha:0,yPercent:100});});
-  const timeline=gsap.timeline({scrollTrigger:{trigger:sequence,start:'top top',end:'bottom bottom',scrub:.65,invalidateOnRefresh:true}});
+  const timeline=gsap.timeline({scrollTrigger:{trigger:sequence,start:'top top',end:'bottom bottom',scrub:.9,invalidateOnRefresh:true}});
   panels.forEach((panel,i)=>{
    const image=panel.querySelector('.story-image');
    const copy=panel.querySelector('.story-copy');
@@ -38,11 +38,10 @@ export function useStory() {
    if(image)timeline.fromTo(image,{scale:1.12},{scale:1,ease:'none',duration:1.4},i*1.4);
    if(progress)timeline.fromTo(progress,{scaleX:0},{scaleX:1,ease:'none',duration:1.4},i*1.4);
    if(i>0){
-    timeline.set(panel,{autoAlpha:1},i*1.4-.45);
-    timeline.to(panel,{yPercent:0,duration:.65,ease:'power2.inOut'},i*1.4-.45);
-    if(copy)timeline.fromTo(copy.children,{y:55,autoAlpha:0},{y:0,autoAlpha:1,duration:.45,stagger:.06},i*1.4-.15);
+    timeline.fromTo(panel,{yPercent:100,autoAlpha:0},{yPercent:0,autoAlpha:1,ease:'none',duration:1.1},i*1.4-.9);
+    if(copy)timeline.fromTo(copy.children,{y:45,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',duration:.9,stagger:.05},i*1.4-.7);
     const previous=panels[i-1];
-    if(previous){timeline.to(previous,{scale:.93,duration:.65,ease:'power2.inOut'},i*1.4-.45);timeline.set(previous,{autoAlpha:0},i*1.4+.2);}
+    if(previous)timeline.fromTo(previous,{scale:1,autoAlpha:1},{scale:.92,autoAlpha:0,ease:'none',duration:1.1},i*1.4-.9);
    }
   });
  });

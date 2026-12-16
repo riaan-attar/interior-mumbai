@@ -90,7 +90,7 @@ export const raunakResidencyVartaknagar = {
  summary: 'A family home with a dedicated kids’ room, a pink arch-framed pooja unit, and warm wood kitchen cabinetry, photographed at the finished site.',
  scope: 'Full home interiors · Kids’ room theming · Pooja unit · Furniture & styling',
  material: 'Veneer, granite, velvet, printed textiles',
- cover: '/case-studies/raunak-residency-vartaknagar/12.webp',
+ cover: '/case-studies/raunak-residency-vartaknagar/18.webp',
  story: [
   'The brief centred on a home that could flex between generations under one roof: a dedicated kids’ room themed around an astronaut-and-rocket wardrobe mural and nautical-print curtains, paired with a more traditional living room built around a pink arch-framed pooja unit and a fold-down table.',
   'Two bedrooms keep a quieter register — sliding wardrobes, floral bedding, and a small wall-mounted study nook with a globe and display shelf for a child’s books and toys.',
@@ -131,7 +131,7 @@ export const centurionWagleEstate = {
  summary: 'A corporate office fit-out across cabins, a boardroom, and a client lounge — glass partitions, a living green wall, and warm wood ceilings, photographed at handover.',
  scope: 'Commercial office interiors · Boardroom · Reception · Client lounge · Workstations',
  material: 'Marble, walnut veneer, glass, leather, artificial greenery',
- cover: '/case-studies/centurion-wagle-estate/22.webp',
+ cover: '/case-studies/centurion-wagle-estate/29.webp',
  story: [
   'The brief was a corporate floor that could host both daily work and client-facing moments without feeling like two different offices stitched together. Glass-walled cabins keep sightlines open across the floor, while an amber leather chair and a sculptural ceiling light mark out the principal’s office at one end.',
   'The boardroom takes the formal register furthest: an eight-seat marble table under a ribboned LED pendant, walnut-panelled walls, and a leather wing chair at its head. Workstations elsewhere are divided by frameless glass screens and softened with a running floral centrepiece, so the open-plan areas read as considered rather than purely functional.',
