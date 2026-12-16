@@ -16,6 +16,8 @@ import { Route as StudioRouteImport } from './routes/studio'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as WorkCrystalHearingSolutionThaneRouteImport } from './routes/work.crystal-hearing-solution-thane'
+import { Route as WorkSanghviNestaBramhandRouteImport } from './routes/work.sanghvi-nesta-bramhand'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,18 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => WorkRoute,
 } as any)
+const WorkCrystalHearingSolutionThaneRoute =
+  WorkCrystalHearingSolutionThaneRouteImport.update({
+    id: '/crystal-hearing-solution-thane',
+    path: '/crystal-hearing-solution-thane',
+    getParentRoute: () => WorkRoute,
+  } as any)
+const WorkSanghviNestaBramhandRoute =
+  WorkSanghviNestaBramhandRouteImport.update({
+    id: '/sanghvi-nesta-bramhand',
+    path: '/sanghvi-nesta-bramhand',
+    getParentRoute: () => WorkRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,6 +74,8 @@ export interface FileRoutesByFullPath {
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
+  '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
@@ -68,6 +84,8 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/studio': typeof StudioRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
@@ -78,6 +96,8 @@ export interface FileRoutesById {
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/work/$slug': typeof WorkSlugRoute
+  '/work/crystal-hearing-solution-thane': typeof WorkCrystalHearingSolutionThaneRoute
+  '/work/sanghvi-nesta-bramhand': typeof WorkSanghviNestaBramhandRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
@@ -89,9 +109,19 @@ export interface FileRouteTypes {
     | '/studio'
     | '/work'
     | '/work/$slug'
+    | '/work/crystal-hearing-solution-thane'
+    | '/work/sanghvi-nesta-bramhand'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/services' | '/studio' | '/work/$slug' | '/work'
+  to:
+    | '/'
+    | '/contact'
+    | '/services'
+    | '/studio'
+    | '/work/$slug'
+    | '/work/crystal-hearing-solution-thane'
+    | '/work/sanghvi-nesta-bramhand'
+    | '/work'
   id:
     | '__root__'
     | '/'
@@ -100,6 +130,8 @@ export interface FileRouteTypes {
     | '/studio'
     | '/work'
     | '/work/$slug'
+    | '/work/crystal-hearing-solution-thane'
+    | '/work/sanghvi-nesta-bramhand'
     | '/work/'
   fileRoutesById: FileRoutesById
 }
@@ -162,16 +194,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof WorkRoute
     }
+    '/work/crystal-hearing-solution-thane': {
+      id: '/work/crystal-hearing-solution-thane'
+      path: '/crystal-hearing-solution-thane'
+      fullPath: '/work/crystal-hearing-solution-thane'
+      preLoaderRoute: typeof WorkCrystalHearingSolutionThaneRouteImport
+      parentRoute: typeof WorkRoute
+    }
+    '/work/sanghvi-nesta-bramhand': {
+      id: '/work/sanghvi-nesta-bramhand'
+      path: '/sanghvi-nesta-bramhand'
+      fullPath: '/work/sanghvi-nesta-bramhand'
+      preLoaderRoute: typeof WorkSanghviNestaBramhandRouteImport
+      parentRoute: typeof WorkRoute
+    }
   }
 }
 
 interface WorkRouteChildren {
   WorkSlugRoute: typeof WorkSlugRoute
+  WorkCrystalHearingSolutionThaneRoute: typeof WorkCrystalHearingSolutionThaneRoute
+  WorkSanghviNestaBramhandRoute: typeof WorkSanghviNestaBramhandRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
 const WorkRouteChildren: WorkRouteChildren = {
   WorkSlugRoute: WorkSlugRoute,
+  WorkCrystalHearingSolutionThaneRoute: WorkCrystalHearingSolutionThaneRoute,
+  WorkSanghviNestaBramhandRoute: WorkSanghviNestaBramhandRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 

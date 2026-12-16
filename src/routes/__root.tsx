@@ -10,7 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { Header, Footer } from "@/components/studio";
+import { Header, Footer, ScrollToTop } from "@/components/studio";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -119,15 +120,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useSmoothScroll();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Header />
       <Outlet />
       <Footer /> breaks all child routes. */}
+      <span id="top" aria-hidden="true" style={{ position: "absolute", top: 0 }} />
       <Header />
       <Outlet />
       <Footer />
+      <ScrollToTop />
     </QueryClientProvider>
   );
 }
