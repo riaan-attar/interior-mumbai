@@ -36,6 +36,7 @@ export function Footer(){return <footer className="footer">
    <div className="footer-group">
     <h2 className="footer-heading">Start a project</h2>
     <p className="footer-group-copy">Tell us what you’re imagining — a new home, a place to gather, or a fresh perspective.</p>
+    <p className="footer-group-copy footer-phone">Omkar Hande · <a href="tel:+918693891717">+91 86938 91717</a></p>
     <Link to="/contact" className="text-link footer-cta">Begin an enquiry <ArrowUpRight size={16}/></Link>
    </div>
   </nav>

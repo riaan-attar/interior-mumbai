@@ -113,6 +113,8 @@ html,body { overscroll-behavior-y:none; }
 .footer-group a {font-size:18px;color:var(--deep-foreground);transition:opacity .4s ease;}
 .footer-group a:hover {opacity:.6;}
 .footer-group-copy {font-size:18px;line-height:1.8;color:color-mix(in oklab,var(--deep-foreground) 78%,transparent);max-width:340px;}
+.footer-phone {margin-top:18px;}
+.footer-phone a {text-decoration:underline;text-underline-offset:3px;}
 .footer-cta {margin-top:22px;color:var(--deep-foreground);gap:22px;}
 .footer-cta:hover {gap:32px;}
 .footer-bottom {display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:18px;color:color-mix(in oklab,var(--deep-foreground) 65%,transparent);padding-top:28px;flex-wrap:wrap;}
